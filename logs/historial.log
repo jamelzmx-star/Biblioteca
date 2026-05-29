@@ -1,0 +1,22 @@
+[2026-05-28 07:46:27] [  INFO  ] Aplicación iniciada
+[2026-05-28 07:46:38] [  INFO  ] Aplicación cerrada
+[2026-05-28 07:46:41] [  INFO  ] Aplicación iniciada
+[2026-05-28 07:48:14] [ UPDATE ] Autor ID=3 actualizado
+[2026-05-28 07:49:43] [ BACKUP ] Respaldo generado: backups\backup_20260528_074943.json
+[2026-05-28 07:50:04] [RESTORE ] Base de datos restaurada desde: backups\backup_20260528_074943.json
+[2026-05-28 07:50:41] [  INFO  ] Aplicación cerrada
+[2026-05-28 07:50:44] [  INFO  ] Aplicación iniciada
+[2026-05-28 14:11:21] [  INFO  ] Aplicación iniciada
+[2026-05-28 14:13:22] [  INFO  ] Aplicación cerrada
+[2026-05-28 14:13:27] [  INFO  ] Aplicación iniciada
+[2026-05-28 14:15:47] [ UPDATE ] Autor ID=1 actualizado
+[2026-05-28 14:16:16] [ INSERT ] Autor ID=4: Zareth Santa Ana
+[2026-05-28 14:16:50] [ DELETE ] Autor ID=4: Zareth Santa Ana eliminado
+[2026-05-28 14:17:06] [  INFO  ] Aplicación cerrada
+[2026-05-28 14:25:18] [  INFO  ] Aplicación iniciada
+[2026-05-28 14:25:42] [ BACKUP ] Respaldo generado: backups\backup_20260528_142542.json
+[2026-05-28 14:25:58] [  INFO  ] Aplicación cerrada
+[2026-05-28 14:26:01] [  INFO  ] Aplicación iniciada
+[2026-05-28 15:01:43] [  INFO  ] Aplicación cerrada
+[2026-05-28 21:55:57] [  INFO  ] Aplicación iniciada
+[2026-05-28 21:56:09] [  INFO  ] Aplicación cerrada

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ accion }} Préstamo — Biblioteca{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <h4><i class="bi bi-arrow-left-right me-2"></i>{{ accion }} Préstamo</h4>
+  <a href="{{ url_for('main.lista_prestamos') }}" class="btn btn-sm btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i>Volver
+  </a>
+</div>
+
+<div class="card table-card p-4" style="max-width:540px;">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Libro <span class="text-danger">*</span></label>
+      <select name="id_libro" class="form-select" required>
+        <option value="">— Seleccionar libro —</option>
+        {% for l in libros %}
+        <option value="{{ l.id_libro }}"
+          {% if prestamo and prestamo.id_libro == l.id_libro %}selected{% endif %}>
+          {{ l.titulo }} (stock: {{ l.stock }})
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Nombre de usuario <span class="text-danger">*</span></label>
+      <input type="text" name="nombre_usuario" class="form-control"
+             value="{{ prestamo.nombre_usuario if prestamo else '' }}" required>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-6">
+        <label class="form-label fw-semibold">Fecha de préstamo <span class="text-danger">*</span></label>
+        <input type="date" name="fecha_prestamo" class="form-control"
+               value="{{ prestamo.fecha_prestamo if prestamo else '' }}" required>
+      </div>
+      <div class="col-6">
+        <label class="form-label fw-semibold">Fecha de devolución</label>
+        <input type="date" name="fecha_devolucion" class="form-control"
+               value="{{ prestamo.fecha_devolucion if prestamo and prestamo.fecha_devolucion else '' }}">
+      </div>
+    </div>
+    <div class="mb-4 form-check">
+      <input type="checkbox" name="devuelto" class="form-check-input" id="devuelto"
+             {% if prestamo and prestamo.devuelto %}checked{% endif %}>
+      <label class="form-check-label" for="devuelto">Libro devuelto</label>
+    </div>
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary">
+        <i class="bi bi-check-circle me-1"></i>{{ accion }}
+      </button>
+      <a href="{{ url_for('main.lista_prestamos') }}" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

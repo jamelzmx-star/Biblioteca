@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Sistema Biblioteca{% endblock %}</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --sidebar-w: 230px;
+      --accent: #4f46e5;
+      --accent-dark: #3730a3;
+    }
+    body { background: #f1f5f9; min-height: 100vh; }
+
+    /* ── Sidebar ── */
+    #sidebar {
+      position: fixed; top: 0; left: 0;
+      width: var(--sidebar-w); height: 100vh;
+      background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+      color: #c7d2fe; display: flex; flex-direction: column;
+      padding: 0; z-index: 100; box-shadow: 4px 0 20px rgba(0,0,0,.3);
+    }
+    #sidebar .brand {
+      padding: 24px 20px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    #sidebar .brand h5 { color:#fff; font-weight:700; margin:0; font-size:1rem; letter-spacing:.5px; }
+    #sidebar .brand small { color:#a5b4fc; font-size:.72rem; }
+    #sidebar nav { flex:1; padding: 14px 0; overflow-y: auto; }
+    #sidebar nav .nav-section {
+      padding: 6px 20px 2px;
+      font-size: .65rem; letter-spacing: 1.5px;
+      text-transform: uppercase; color: #6366f1; font-weight: 700;
+    }
+    #sidebar nav a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 20px; color: #c7d2fe; text-decoration: none;
+      font-size: .85rem; border-left: 3px solid transparent;
+      transition: all .18s;
+    }
+    #sidebar nav a:hover,
+    #sidebar nav a.active {
+      background: rgba(255,255,255,.08);
+      color: #fff; border-left-color: #818cf8;
+    }
+    #sidebar nav a i { font-size: 1rem; min-width: 18px; }
+
+    /* ── Main content ── */
+    #main { margin-left: var(--sidebar-w); padding: 28px 32px; }
+
+    /* ── Topbar ── */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .topbar h4 { font-weight:700; color:#1e1b4b; margin:0; }
+
+    /* ── Cards de estadísticas ── */
+    .stat-card {
+      border-radius: 14px; border: none;
+      box-shadow: 0 2px 14px rgba(0,0,0,.07);
+      transition: transform .2s;
+    }
+    .stat-card:hover { transform: translateY(-3px); }
+    .stat-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    /* ── Tablas ── */
+    .table-card {
+      border-radius: 14px; border: none;
+      box-shadow: 0 2px 14px rgba(0,0,0,.07); overflow: hidden;
+    }
+    .table thead th {
+      background: #1e1b4b; color: #a5b4fc;
+      font-size: .75rem; letter-spacing: .8px;
+      text-transform: uppercase; font-weight: 600;
+      border: none; padding: 12px 16px;
+    }
+    .table tbody td { padding: 10px 16px; vertical-align: middle; font-size: .875rem; }
+    .table tbody tr:hover { background: #f8faff; }
+
+    /* ── Botones de acción ── */
+    .btn-accion { padding: 4px 10px; font-size: .78rem; border-radius: 6px; }
+
+    /* ── Historial ── */
+    .log-line {
+      font-family: 'Courier New', monospace; font-size: .8rem;
+      padding: 4px 10px; border-radius: 6px; margin-bottom: 3px;
+    }
+    .log-INSERT  { background: #ecfdf5; color: #065f46; }
+    .log-UPDATE  { background: #eff6ff; color: #1e40af; }
+    .log-DELETE  { background: #fff1f2; color: #9f1239; }
+    .log-TRUNCATE{ background: #fffbeb; color: #92400e; }
+    .log-BACKUP  { background: #f5f3ff; color: #4c1d95; }
+    .log-RESTORE { background: #f0fdf4; color: #14532d; }
+    .log-ERROR   { background: #fef2f2; color: #dc2626; }
+    .log-INFO    { background: #f0f9ff; color: #0369a1; }
+    .log-default { background: #f8fafc; color: #334155; }
+
+    /* ── Badges ── */
+    .badge-dev { font-size: .72rem; }
+
+    @media (max-width: 768px) {
+      #sidebar { width: 100%; height: auto; position: relative; }
+      #main { margin-left: 0; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Sidebar ── -->
+<div id="sidebar">
+  <div class="brand">
+    <h5><i class="bi bi-book-half me-2"></i>Biblioteca</h5>
+    <small>Sistema de gestión v1.0</small>
+  </div>
+  <nav>
+    <div class="nav-section">Principal</div>
+    <a href="{{ url_for('main.index') }}"
+       class="{% if request.endpoint == 'main.index' %}active{% endif %}">
+      <i class="bi bi-grid-1x2"></i> Inicio
+    </a>
+
+    <div class="nav-section mt-2">Tablas</div>
+    <a href="{{ url_for('main.lista_autores') }}"
+       class="{% if 'autor' in request.endpoint %}active{% endif %}">
+      <i class="bi bi-person-badge"></i> Autores
+    </a>
+    <a href="{{ url_for('main.lista_libros') }}"
+       class="{% if 'libro' in request.endpoint %}active{% endif %}">
+      <i class="bi bi-journals"></i> Libros
+    </a>
+    <a href="{{ url_for('main.lista_prestamos') }}"
+       class="{% if 'prestamo' in request.endpoint %}active{% endif %}">
+      <i class="bi bi-arrow-left-right"></i> Préstamos
+    </a>
+
+    <div class="nav-section mt-2">Sistema</div>
+    <a href="{{ url_for('main.historial') }}"
+       class="{% if request.endpoint == 'main.historial' %}active{% endif %}">
+      <i class="bi bi-clock-history"></i> Historial
+    </a>
+    <a href="{{ url_for('main.respaldos') }}"
+       class="{% if request.endpoint == 'main.respaldos' %}active{% endif %}">
+      <i class="bi bi-cloud-arrow-down"></i> Respaldos
+    </a>
+  </nav>
+</div>
+
+<!-- ── Contenido principal ── -->
+<div id="main">
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }} alert-dismissible fade show shadow-sm" role="alert">
+          {{ msg }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Auto-dismiss alerts después de 4 segundos
+  document.querySelectorAll('.alert').forEach(a => {
+    setTimeout(() => { a && new bootstrap.Alert(a).close(); }, 4000);
+  });
+</script>
+</body>
+</html>

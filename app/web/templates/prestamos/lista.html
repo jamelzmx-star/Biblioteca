@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Préstamos — Biblioteca{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <h4><i class="bi bi-arrow-left-right me-2"></i>Préstamos</h4>
+  <a href="{{ url_for('main.nuevo_prestamo') }}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-circle me-1"></i>Nuevo préstamo
+  </a>
+</div>
+
+<div class="card table-card">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>ID</th><th>Libro</th><th>Usuario</th>
+          <th>Fecha préstamo</th><th>Fecha devolución</th>
+          <th class="text-center">Devuelto</th><th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in prestamos %}
+        <tr>
+          <td class="text-muted">{{ p.id_prestamo }}</td>
+          <td>{{ p.libro_titulo or '—' }}</td>
+          <td>{{ p.nombre_usuario }}</td>
+          <td>{{ p.fecha_prestamo }}</td>
+          <td>{{ p.fecha_devolucion or '—' }}</td>
+          <td class="text-center">
+            {% if p.devuelto %}
+              <span class="badge bg-success badge-dev">Sí</span>
+            {% else %}
+              <span class="badge bg-danger badge-dev">No</span>
+            {% endif %}
+          </td>
+          <td class="text-center">
+            <a href="{{ url_for('main.editar_prestamo', id_prestamo=p.id_prestamo) }}"
+               class="btn btn-accion btn-outline-primary me-1">
+              <i class="bi bi-pencil"></i>
+            </a>
+            <form method="POST"
+                  action="{{ url_for('main.eliminar_prestamo', id_prestamo=p.id_prestamo) }}"
+                  class="d-inline"
+                  onsubmit="return confirm('¿Eliminar préstamo #{{ p.id_prestamo }}?')">
+              <button class="btn btn-accion btn-outline-danger">
+                <i class="bi bi-trash"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">Sin registros</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if prestamos %}
+  <div class="p-3 border-top">
+    <form method="POST" action="{{ url_for('main.truncar_prestamos') }}"
+          onsubmit="return confirm('⚠️ ¿Truncar TODA la tabla de préstamos?')">
+      <button class="btn btn-sm btn-outline-danger">
+        <i class="bi bi-eraser me-1"></i>Truncar tabla
+      </button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

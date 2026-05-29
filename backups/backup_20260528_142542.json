@@ -1,0 +1,108 @@
+{
+  "_meta": {
+    "fecha": "2026-05-28T14:25:42.248103",
+    "tablas": [
+      "autores",
+      "libros",
+      "prestamos"
+    ],
+    "version": "1.0"
+  },
+  "autores": [
+    {
+      "id_autor": 1,
+      "nombre": "Gabriel",
+      "apellido": "García Márquez",
+      "nacionalidad": "Colombiana",
+      "fecha_nacimiento": "1927-03-06",
+      "creado_en": "2026-05-28T07:42:32"
+    },
+    {
+      "id_autor": 2,
+      "nombre": "Isabel",
+      "apellido": "Allende",
+      "nacionalidad": "Chilena",
+      "fecha_nacimiento": "1942-08-02",
+      "creado_en": "2026-05-28T07:42:32"
+    },
+    {
+      "id_autor": 3,
+      "nombre": "Man Solis",
+      "apellido": "Mares",
+      "nacionalidad": "Mexicana",
+      "fecha_nacimiento": "2003-08-08",
+      "creado_en": "2026-05-28T07:42:32"
+    }
+  ],
+  "libros": [
+    {
+      "id_libro": 1,
+      "titulo": "Cien años de soledad",
+      "id_autor": 1,
+      "genero": "Realismo mágico",
+      "anio_publicacion": 1967,
+      "stock": 5,
+      "precio": 250.0,
+      "creado_en": "2026-05-28T07:42:33"
+    },
+    {
+      "id_libro": 2,
+      "titulo": "El amor en los tiempos del cólera",
+      "id_autor": 1,
+      "genero": "Novela",
+      "anio_publicacion": 1985,
+      "stock": 3,
+      "precio": 220.0,
+      "creado_en": "2026-05-28T07:42:33"
+    },
+    {
+      "id_libro": 3,
+      "titulo": "La casa de los espíritus",
+      "id_autor": 2,
+      "genero": "Realismo mágico",
+      "anio_publicacion": 1982,
+      "stock": 4,
+      "precio": 210.0,
+      "creado_en": "2026-05-28T07:42:33"
+    },
+    {
+      "id_libro": 4,
+      "titulo": "La ciudad y los perros",
+      "id_autor": 3,
+      "genero": "Novela",
+      "anio_publicacion": 1962,
+      "stock": 2,
+      "precio": 195.0,
+      "creado_en": "2026-05-28T07:42:33"
+    }
+  ],
+  "prestamos": [
+    {
+      "id_prestamo": 1,
+      "id_libro": 1,
+      "nombre_usuario": "Ana Torres",
+      "fecha_prestamo": "2024-01-10",
+      "fecha_devolucion": "2024-01-24",
+      "devuelto": 1,
+      "creado_en": "2026-05-28T07:42:33"
+    },
+    {
+      "id_prestamo": 2,
+      "id_libro": 2,
+      "nombre_usuario": "Luis Mendoza",
+      "fecha_prestamo": "2024-02-01",
+      "fecha_devolucion": "2024-02-15",
+      "devuelto": 0,
+      "creado_en": "2026-05-28T07:42:33"
+    },
+    {
+      "id_prestamo": 3,
+      "id_libro": 3,
+      "nombre_usuario": "Sara Pérez",
+      "fecha_prestamo": "2024-02-10",
+      "fecha_devolucion": null,
+      "devuelto": 0,
+      "creado_en": "2026-05-28T07:42:33"
+    }
+  ]
+}

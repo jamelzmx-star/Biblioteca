@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Respaldos — Biblioteca{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <h4><i class="bi bi-cloud-arrow-down me-2"></i>Respaldos y Restauración</h4>
+  <form method="POST" action="{{ url_for('main.crear_respaldo') }}">
+    <button class="btn btn-sm btn-primary">
+      <i class="bi bi-cloud-upload me-1"></i>Generar respaldo ahora
+    </button>
+  </form>
+</div>
+
+<!-- Restaurar -->
+<div class="card table-card p-4 mb-4">
+  <h6 class="fw-bold mb-3">
+    <i class="bi bi-arrow-counterclockwise me-2 text-warning"></i>Restaurar base de datos
+  </h6>
+  {% if archivos %}
+  <form method="POST" action="{{ url_for('main.restaurar') }}"
+        onsubmit="return confirm('⚠️ Esto sobreescribirá TODOS los datos actuales. ¿Continuar?')">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-8">
+        <label class="form-label text-muted small">Selecciona un archivo de respaldo</label>
+        <select name="archivo" class="form-select">
+          {% for a in archivos %}
+          <option value="{{ a }}">{{ a }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <button class="btn btn-warning w-100">
+          <i class="bi bi-arrow-counterclockwise me-1"></i>Restaurar
+        </button>
+      </div>
+    </div>
+  </form>
+  {% else %}
+  <p class="text-muted mb-0">No hay respaldos disponibles. Genera uno primero.</p>
+  {% endif %}
+</div>
+
+<!-- Listado de respaldos -->
+<div class="card table-card">
+  <div class="p-3 border-bottom">
+    <span class="fw-semibold">
+      <i class="bi bi-archive me-2"></i>Respaldos disponibles
+      <span class="badge bg-secondary ms-1">{{ archivos|length }}</span>
+    </span>
+  </div>
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead>
+        <tr><th>#</th><th>Archivo</th></tr>
+      </thead>
+      <tbody>
+        {% for a in archivos %}
+        <tr>
+          <td class="text-muted">{{ loop.index }}</td>
+          <td class="font-monospace small">{{ a }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="2" class="text-center text-muted py-4">Sin respaldos</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Autores — Biblioteca{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <h4><i class="bi bi-person-badge me-2"></i>Autores</h4>
+  <a href="{{ url_for('main.nuevo_autor') }}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-circle me-1"></i>Nuevo autor
+  </a>
+</div>
+
+<div class="card table-card">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>ID</th><th>Nombre</th><th>Apellido</th>
+          <th>Nacionalidad</th><th>Nacimiento</th><th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in autores %}
+        <tr>
+          <td class="text-muted">{{ a.id_autor }}</td>
+          <td>{{ a.nombre }}</td>
+          <td>{{ a.apellido }}</td>
+          <td>{{ a.nacionalidad or '—' }}</td>
+          <td>{{ a.fecha_nacimiento or '—' }}</td>
+          <td class="text-center">
+            <a href="{{ url_for('main.editar_autor', id_autor=a.id_autor) }}"
+               class="btn btn-accion btn-outline-primary me-1">
+              <i class="bi bi-pencil"></i>
+            </a>
+            <form method="POST"
+                  action="{{ url_for('main.eliminar_autor', id_autor=a.id_autor) }}"
+                  class="d-inline"
+                  onsubmit="return confirm('¿Eliminar a {{ a.nombre }} {{ a.apellido }}?')">
+              <button class="btn btn-accion btn-outline-danger">
+                <i class="bi bi-trash"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">Sin registros</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if autores %}
+  <div class="p-3 border-top">
+    <form method="POST" action="{{ url_for('main.truncar_autores') }}"
+          onsubmit="return confirm('⚠️ ¿Truncar TODA la tabla de autores?')">
+      <button class="btn btn-sm btn-outline-danger">
+        <i class="bi bi-eraser me-1"></i>Truncar tabla
+      </button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

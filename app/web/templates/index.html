@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Inicio — Biblioteca{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <h4><i class="bi bi-grid-1x2 me-2"></i>Dashboard</h4>
+  <span class="text-muted small">Sistema Biblioteca · Base de datos MySQL</span>
+</div>
+
+<!-- Estadísticas -->
+<div class="row g-3 mb-4">
+
+  <div class="col-md-4">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:#ede9fe;">
+          <i class="bi bi-person-badge" style="color:#7c3aed;"></i>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-dark">{{ stats.autores }}</div>
+          <div class="text-muted small">Autores registrados</div>
+        </div>
+      </div>
+      <a href="{{ url_for('main.lista_autores') }}"
+         class="btn btn-sm btn-outline-secondary mt-3 w-100">Ver todos</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:#dbeafe;">
+          <i class="bi bi-journals" style="color:#1d4ed8;"></i>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-dark">{{ stats.libros }}</div>
+          <div class="text-muted small">Libros en catálogo</div>
+        </div>
+      </div>
+      <a href="{{ url_for('main.lista_libros') }}"
+         class="btn btn-sm btn-outline-secondary mt-3 w-100">Ver todos</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:#dcfce7;">
+          <i class="bi bi-arrow-left-right" style="color:#15803d;"></i>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-dark">{{ stats.prestamos }}</div>
+          <div class="text-muted small">Préstamos totales</div>
+        </div>
+      </div>
+      <a href="{{ url_for('main.lista_prestamos') }}"
+         class="btn btn-sm btn-outline-secondary mt-3 w-100">Ver todos</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- Accesos rápidos -->
+<div class="card table-card p-4">
+  <h6 class="fw-bold text-muted mb-3 text-uppercase" style="font-size:.72rem;letter-spacing:1px;">
+    Accesos rápidos
+  </h6>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('main.nuevo_autor') }}"    class="btn btn-sm btn-primary"><i class="bi bi-plus-circle me-1"></i>Nuevo autor</a>
+    <a href="{{ url_for('main.nuevo_libro') }}"    class="btn btn-sm btn-primary"><i class="bi bi-plus-circle me-1"></i>Nuevo libro</a>
+    <a href="{{ url_for('main.nuevo_prestamo') }}" class="btn btn-sm btn-primary"><i class="bi bi-plus-circle me-1"></i>Nuevo préstamo</a>
+    <a href="{{ url_for('main.historial') }}"      class="btn btn-sm btn-outline-secondary"><i class="bi bi-clock-history me-1"></i>Ver historial</a>
+    <a href="{{ url_for('main.respaldos') }}"      class="btn btn-sm btn-outline-secondary"><i class="bi bi-cloud-arrow-down me-1"></i>Respaldos</a>
+  </div>
+</div>
+
+{% endblock %}
